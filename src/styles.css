@@ -130,3 +130,13 @@ main { max-width: 1400px; margin: 0 auto; padding: 0 24px 24px; }
   .ref dd { margin-bottom: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+
+/* ---- Simulario theme: colours and logo only ---- */
+:root { --sim-accent: #4B3FE0; --page: #F5F6FB; --surface: #FFFFFF; --ink: #12142B; --ink2: #5A5F7A; --muted: #7A7F99; --grid: #E1E3EE; --axis: #C9CCE0; --ring: #E1E3EE; --accent: #4B3FE0; }
+@media (prefers-color-scheme: dark) {
+  :root { --sim-accent: #6A60F5; --page: #0E1024; --surface: #181B33; --ink: #F2F3FA; --ink2: #A9ADC8; --muted: #8A8FAD; --grid: #2A2E4A; --axis: #3B4066; --ring: #2A2E4A; --accent: #6A60F5; }
+}
+.sim-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; margin: 0 0 6px; }
+.sim-brand svg { display: block; flex: none; }
+.sim-brand b { font: 700 18px/1 "Space Grotesk", "Segoe UI", system-ui, sans-serif; letter-spacing: -.03em; }
+h1 { font-family: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif; letter-spacing: -.02em; }
