@@ -3,7 +3,6 @@
 import { ENTITIES, GAUGES, PRESETS, simulate, defaults } from './model.js';
 import { STR } from './i18n.js';
 import { drawSchematic } from './schematic.js';
-import { lineChart, dataTable } from './charts.js';
 
 const $ = s => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -63,7 +62,15 @@ function renderPicker() {
     Object.keys(PRESETS).map(k => `<option value="${k}" ${k === S.preset ? 'selected' : ''}>${tr(`presets.${k}`)}</option>`).join('');
 }
 
+function renderDisease() {
+  const e = ent();
+  const cols = STR[S.lang].ui.compareCols;
+  $('#disease').innerHTML = ['what', 'params', 'sees', 'tto'].map((k, i) =>
+    `<div><dt>${cols[i]}</dt><dd>${tr(`ent.${e.key}.${k}`)}</dd></div>`).join('');
+}
+
 function renderParams() {
+  renderDisease();
   const e = ent();
   const box = $('#params');
   box.innerHTML = e.params.map(p => {
@@ -124,27 +131,6 @@ function renderDynamic() {
       <span class="val">${fmt(v, G.dec)}</span> <span class="unit">${G.unit}</span>
       ${out ? `<span class="flag">${v < G.normal[0] ? '↓' : '↑'} ${tr('ui.outOfRange')}</span>` : ''}</div>`;
   }).join('');
-  // charts
-  const series = (g) => {
-    const mk = (rr, cls, label) => ({ cls, label, values: rr.points.map(p => ({ t: p.t, v: p.g[g] })) });
-    const s = [mk(S.runs.untreated, 'untreated', e.treat ? tr('ui.legendUntreated') : tr(`gauges.${g}`))];
-    if (S.runs.treated) s.push(mk(S.runs.treated, 'treated', tr('ui.legendTreated')));
-    return s;
-  };
-  $('#charts').innerHTML = '';
-  for (const g of e.charts) {
-    const G = GAUGES[g];
-    const wrap = document.createElement('figure'); wrap.className = 'chartbox';
-    wrap.innerHTML = `<figcaption>${tr(`gauges.${g}`)} ${G.unit ? `<span class="unit">(${G.unit})</span>` : ''}</figcaption><div class="cbody"></div>`;
-    $('#charts').appendChild(wrap);
-    const opts = { title: tr(`gauges.${g}`), unit: G.unit, series: series(g), tMax: e.tMax, playhead: S.t,
-      normal: G.normal, fmt: v => fmt(v, G.dec), fmtT: t => fmt(t, e.dt < 1 && e.tMax < 10 ? 1 : 0),
-      timeLabel: tr(`units.${e.unit}`), yMin: G.yMin, yMax: G.yMax };
-    const body = wrap.querySelector('.cbody');
-    if (S.table) dataTable(body, opts, { time: tr(`units.${e.unit}`) }); else lineChart(body, opts);
-  }
-  $('#legend').hidden = !e.treat;
-  $('#tableBtn').textContent = S.table ? tr('ui.chart') : tr('ui.table');
   // log
   const evs = r.events.filter(ev => ev.t <= S.t + 1e-9);
   $('#log').innerHTML = evs.length ? evs.map(ev =>
@@ -218,7 +204,7 @@ function loop(ts) {
   if (S.playing) {
     const e = ent();
     const dtReal = last ? (ts - last) / 1000 : 0;
-    S.t = Math.min(e.tMax, S.t + dtReal * (e.tMax / 14) * S.speed);
+    S.t = Math.min(e.tMax, S.t + dtReal * (e.tMax / 28) * S.speed);
     if (S.t >= e.tMax) S.playing = false;
     renderDynamic();
   }
@@ -235,7 +221,6 @@ function init() {
   $('#endBtn').onclick = () => { S.t = ent().tMax; S.playing = false; renderDynamic(); };
   $('#scrub').oninput = e => { S.t = +e.target.value; S.playing = false; renderDynamic(); };
   $('#speed').onchange = e => { S.speed = +e.target.value; };
-  $('#tableBtn').onclick = () => { S.table = !S.table; renderDynamic(); };
   const pk = params.get('preset');
   if (pk && PRESETS[pk]) applyPreset(pk);
   else selectEntity(ENTITIES.some(e => e.key === params.get('entity')) ? params.get('entity') : ENTITIES[0].key);
