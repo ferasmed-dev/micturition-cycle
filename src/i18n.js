@@ -116,7 +116,7 @@ const es = {
     ['Primer deseo', '~150 mL']],
   schem: { aria: 'Esquema del ciclo miccional: centros nerviosos, nervios, vejiga, esfínteres, suelo pélvico y presiones', cortex: 'Córtex', pontino: 'Centro pontino', simpatico: 'Simpático',
     sacro: 'Médula sacra', hipogastrico: 'N. hipogástrico', pelvico: 'N. pélvico', pudendo: 'N. pudendo', detrusor: 'Detrusor', esf_int: 'Esfínter interno', suelo: 'Suelo pélvico',
-    abierto: 'abierto', cerrado: 'cerrado', fugas: 'Fugas', llenado: 'Llenado', vaciado: 'Vaciado' },
+    abierto: 'abierto', cerrado: 'cerrado', fugas: 'Fugas', llenado: 'Llenado', vaciado: 'Vaciado', recto: 'Recto', pubis: 'Pubis' },
 };
 
 const en = {
@@ -203,7 +203,7 @@ const en = {
     ['First desire', '~150 mL']],
   schem: { aria: 'Diagram of the micturition cycle: nerve centres, nerves, bladder, sphincters, pelvic floor and pressures', cortex: 'Cortex', pontino: 'Pontine centre', simpatico: 'Sympathetic',
     sacro: 'Sacral cord', hipogastrico: 'Hypogastric n.', pelvico: 'Pelvic n.', pudendo: 'Pudendal n.', detrusor: 'Detrusor', esf_int: 'Internal sphincter', suelo: 'Pelvic floor',
-    abierto: 'open', cerrado: 'closed', fugas: 'Leaks', llenado: 'Filling', vaciado: 'Voiding' },
+    abierto: 'open', cerrado: 'closed', fugas: 'Leaks', llenado: 'Filling', vaciado: 'Voiding', recto: 'Rectum', pubis: 'Pubis' },
 };
 
 export const STR = { es, en };
