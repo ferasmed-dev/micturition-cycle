@@ -97,7 +97,7 @@ src/model.js       pure model: entities, gauges, presets, simulate()
 src/i18n.js        ES + EN strings (events are factories, so a language switch re-renders them)
 src/ui.js          DOM, animation loop, explanations; exposes window.__sim for automated checks
 src/schematic.js   SVG schematic of the mechanism, redrawn every frame
-src/charts.js      dependency-free SVG line charts with hover tooltips and table view
+src/kit.js         persistent SVG drawing helpers (built once per entity, eased updates)
 src/styles.css     light/dark via prefers-color-scheme, responsive
 tests/model.test.js
 curriculum.json    topic metadata
@@ -134,3 +134,9 @@ Settings → Pages → *Deploy from a branch* → `main` / `(root)`. The site is
 ---
 
 Herramienta docente · no apta para uso clínico — Teaching tool · not for clinical use. MIT licence © 2026 Feras Elhissi.
+
+## Changes (November 2026)
+
+- Playback runs at half the previous speed so each step can be followed.
+- The evolution-over-time charts (untreated vs treated curves) were removed. A disease card built from the entity text (what happens, key parameters, what you see, treatment) takes their place.
+- The main diagram was redrawn as a detailed, persistent SVG (`src/kit.js`): it is built once per entity and then only updated, so every change eases instead of jumping.
