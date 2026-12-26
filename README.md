@@ -148,4 +148,6 @@ Circled numbers in the page open the source of a fact.
 - Betts JG et al. *Anatomy and Physiology 2e*, 25.2 Gross Anatomy of Urine Transport. OpenStax, 2022 (CC BY 4.0). https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport
 - Fowler CJ et al. The neural control of micturition. *Nat Rev Neurosci*, 2008. https://pmc.ncbi.nlm.nih.gov/articles/PMC2897743/
 
-Drawings are original vector work; no figure was copied or traced. The model and its values did not change with the redesign.
+- Human Reference Atlas 3D reference organs (HuBMAP, CC BY 4.0, by Kristen Browne and Heidi Schlehlein, built from the Visible Human): [Brain, Male v1.4](https://doi.org/10.48539/HBM538.NKCT.649). Cut, coloured, lit and rendered in Blender for this simulator (`assets/`); colours and surface texture are ours.
+
+The other drawings are original vector work; no figure was copied or traced. The model and its values did not change with the redesign.

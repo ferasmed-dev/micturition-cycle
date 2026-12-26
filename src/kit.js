@@ -38,6 +38,9 @@ export function hot(el, on) { if (el) el.classList.toggle('is-hot', !!on); }
 /** Deterministic pseudo-random in [0, 1) so seeded positions never jump between ticks. */
 export const seeded = (i, a = 1) => (((Math.sin(i * 12.9898 + a * 78.233) * 43758.5453) % 1) + 1) % 1;
 
+/** File in assets/ (works from any page of the repo). */
+export const asset = (f) => new URL(`../assets/${f}`, import.meta.url).href;
+
 /** A reniform kidney outline centred near (0,0), ~120 × 180 units, hilum facing left (-x). */
 export const KIDNEY = 'M10 -88 C 52 -88 66 -48 64 0 C 62 52 44 88 6 88 C -30 88 -50 64 -52 36 C -36 30 -30 18 -30 4 C -30 -12 -38 -24 -52 -30 C -48 -66 -24 -88 10 -88 Z';
 /** Inside of a cut kidney, drawn over KIDNEY: medullary pyramids, sinus fat, renal artery and vein. */

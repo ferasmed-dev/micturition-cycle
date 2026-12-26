@@ -3,7 +3,7 @@
 // the bladder, neck and pelvic floor. The bladder changes size with volume, its wall thickens with detrusor
 // pressure, the neck opens and the stream widens with flow; Pabd + Pdet = Pves bars sit on the right.
 // The SVG is built once per entity and language and then only updated, so every change is eased.
-import { stage, set, txt, show, place, hot, clamp, esc } from './kit.js';
+import { stage, set, txt, show, place, hot, clamp, esc, asset } from './kit.js';
 
 const BLADDER = 'M0 0 C -58 -4 -96 -40 -96 -96 C -96 -158 -50 -190 0 -190 C 50 -190 96 -158 96 -96 C 96 -40 58 -4 0 0 Z';
 const NX = 360, NY = 262; // bladder neck
@@ -16,13 +16,12 @@ function build(e, tr) {
   return `<svg viewBox="0 0 720 420" role="img" aria-label="${L('aria')}">
   <!-- neuraxis -->
   <g data-r="cortex">
-    <path d="M25 47C19 31 33 14 54 10C78 4 106 12 116 30C123 43 117 54 105 58C100 67 88 71 77 66C65 72 50 69 45 61C34 61 28 55 25 47Z" fill="url(#gBrn)" stroke="#8E5A50" stroke-width="1.5" filter="url(#rel)"/>
-    <path d="M45 61C58 58 68 52 84 52M66 11C64 20 71 25 67 34T71 50M50 14C48 22 55 26 51 34T53 46M34 24C36 32 43 32 41 41M82 11C80 19 88 24 84 32S91 42 87 48M97 17C95 25 103 28 99 36S106 46 103 54M58 66C64 62 72 63 78 59M88 61C94 57 98 58 103 54M29 42C33 45 36 50 34 55" fill="none" stroke="#9C5E50" stroke-width="1.3" stroke-linecap="round"/><path d="M64 68C65 78 62 84 63 90M81 66C80 78 82 84 81 90" fill="none" stroke="#C9A071" stroke-width="3"/>
-    <text x="128" y="36" class="small">${L('cortex')}</text>
+    <path d="M22 72C10 46 26 16 62 10C96 6 126 26 130 50" fill="none" stroke="none" stroke-width="4" stroke-linecap="round"/><image href="${asset('brain.webp')}" x="14" y="8" width="114.286" height="100"/>
+    <text x="136" y="36" class="small">${L('cortex')}</text>
   </g>
-  <g data-r="pons"><circle cx="72" cy="94" r="11" fill="var(--surface)" stroke="var(--tissue-line)" stroke-width="1.5"/>
-    <text x="90" y="98" class="small">${L('pontino')}</text></g>
-  <path data-r="ponsX" d="M64 86 l16 16 M80 86 l-16 16" stroke="var(--hot)" stroke-width="3" opacity="0"/>
+  <g data-r="pons"><circle cx="74" cy="82" r="9" fill="var(--surface)" stroke="var(--tissue-line)" stroke-width="1.5"/>
+    <text x="136" y="88" class="small">${L('pontino')}</text></g>
+  <path data-r="ponsX" d="M66 74 l16 16 M82 74 l-16 16" stroke="var(--hot)" stroke-width="3" opacity="0"/>
   <rect x="64" y="106" width="16" height="250" rx="8" fill="url(#gCrd)" stroke="#8A6A3C"/><path d="M72 112V348" stroke="#C98F86" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M64 128l-7 5M80 128l7 5M64 145l-7 5M80 145l7 5M64 162l-7 5M80 162l7 5M64 179l-7 5M80 179l7 5M64 196l-7 5M80 196l7 5M64 213l-7 5M80 213l7 5M64 230l-7 5M80 230l7 5M64 247l-7 5M80 247l7 5M64 264l-7 5M80 264l7 5M64 281l-7 5M80 281l7 5M64 298l-7 5M80 298l7 5M64 315l-7 5M80 315l7 5M64 332l-7 5M80 332l7 5" stroke="#C9A05A" stroke-width="1.6" stroke-linecap="round"/>
   <path data-r="desc" d="M72 106 V 300" stroke="var(--s1)" stroke-width="2.5" opacity="0"/>
   <line x1="56" y1="196" x2="64" y2="196" stroke="var(--axis)"/><line x1="56" y1="216" x2="64" y2="216" stroke="var(--axis)"/>
