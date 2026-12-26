@@ -16,14 +16,14 @@ function build(e, tr) {
   return `<svg viewBox="0 0 720 420" role="img" aria-label="${L('aria')}">
   <!-- neuraxis -->
   <g data-r="cortex">
-    <path d="M24 44 C 22 18 50 6 74 8 C 100 6 122 22 118 46 C 116 66 96 74 72 72 C 46 74 26 66 24 44 Z" fill="var(--tissue)" stroke="var(--tissue-line)" stroke-width="1.5"/>
-    <path d="M40 30 C 52 22 60 38 72 28 C 84 20 92 36 104 30 M36 50 C 50 42 62 58 76 48 C 90 40 98 56 110 48" fill="none" stroke="var(--tissue-line)" opacity=".7"/>
+    <path d="M25 47C19 31 33 14 54 10C78 4 106 12 116 30C123 43 117 54 105 58C100 67 88 71 77 66C65 72 50 69 45 61C34 61 28 55 25 47Z" fill="url(#gBrn)" stroke="#8E5A50" stroke-width="1.5" filter="url(#rel)"/>
+    <path d="M45 61C58 58 68 52 84 52M66 11C64 20 71 25 67 34T71 50M50 14C48 22 55 26 51 34T53 46M34 24C36 32 43 32 41 41M82 11C80 19 88 24 84 32S91 42 87 48M97 17C95 25 103 28 99 36S106 46 103 54M58 66C64 62 72 63 78 59M88 61C94 57 98 58 103 54M29 42C33 45 36 50 34 55" fill="none" stroke="#9C5E50" stroke-width="1.3" stroke-linecap="round"/><path d="M64 68C65 78 62 84 63 90M81 66C80 78 82 84 81 90" fill="none" stroke="#C9A071" stroke-width="3"/>
     <text x="128" y="36" class="small">${L('cortex')}</text>
   </g>
   <g data-r="pons"><circle cx="72" cy="94" r="11" fill="var(--surface)" stroke="var(--tissue-line)" stroke-width="1.5"/>
     <text x="90" y="98" class="small">${L('pontino')}</text></g>
   <path data-r="ponsX" d="M64 86 l16 16 M80 86 l-16 16" stroke="var(--hot)" stroke-width="3" opacity="0"/>
-  <rect x="64" y="106" width="16" height="250" rx="8" fill="var(--tissue)" stroke="var(--tissue-line)"/>
+  <rect x="64" y="106" width="16" height="250" rx="8" fill="url(#gCrd)" stroke="#8A6A3C"/><path d="M72 112V348" stroke="#C98F86" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M64 128l-7 5M80 128l7 5M64 145l-7 5M80 145l7 5M64 162l-7 5M80 162l7 5M64 179l-7 5M80 179l7 5M64 196l-7 5M80 196l7 5M64 213l-7 5M80 213l7 5M64 230l-7 5M80 230l7 5M64 247l-7 5M80 247l7 5M64 264l-7 5M80 264l7 5M64 281l-7 5M80 281l7 5M64 298l-7 5M80 298l7 5M64 315l-7 5M80 315l7 5M64 332l-7 5M80 332l7 5" stroke="#C9A05A" stroke-width="1.6" stroke-linecap="round"/>
   <path data-r="desc" d="M72 106 V 300" stroke="var(--s1)" stroke-width="2.5" opacity="0"/>
   <line x1="56" y1="196" x2="64" y2="196" stroke="var(--axis)"/><line x1="56" y1="216" x2="64" y2="216" stroke="var(--axis)"/>
   <text x="50" y="210" text-anchor="end" class="small">T10–L2</text>
@@ -37,21 +37,21 @@ function build(e, tr) {
   <path data-r="nPud" class="nerve" d="M80 312 C 180 334 250 340 ${NX - 40} 334"/>
   <text data-r="lPud" x="150" y="346" class="nlabel">${L('pudendo')}</text>
   <!-- pelvis -->
-  <path d="M514 64 C 532 150 534 262 508 404" stroke="var(--tissue2)" stroke-width="28" fill="none" stroke-linecap="round"/>
+  <path d="M514 64 C 532 150 534 262 508 404" stroke="#D08A7C" stroke-width="28" fill="none" stroke-linecap="round" filter="url(#relB)"/><path d="M519.1 79.8q5 5 10 0M509.0 104.5q5 5 10 0M526.0 130.5q5 5 10 0M514.2 157.8q5 5 10 0M529.3 186.4q5 5 10 0M515.5 216.4q5 5 10 0M528.5 247.7q5 5 10 0M512.5 280.5q5 5 10 0M523.2 314.6q5 5 10 0M504.7 350.1q5 5 10 0M513.7 382.9q5 5 10 0" fill="none" stroke="#A85E52" stroke-width="1.6" opacity=".7"/>
   <text x="534" y="76" class="small muted">${L('recto')}</text>
-  <ellipse cx="282" cy="270" rx="14" ry="36" fill="var(--bone)" stroke="var(--bone-line)" stroke-width="1.5"/>
+  <ellipse cx="282" cy="270" rx="14" ry="36" fill="url(#gBon)" stroke="#8A7446" stroke-width="1.5" filter="url(#rel)"/>
   <text x="282" y="322" text-anchor="middle" class="small muted">${L('pubis')}</text>
   <g data-r="bladder" style="transform: translate(${NX}px, ${NY}px) scale(.6)">
-    <path data-r="bWall" d="${BLADDER}" fill="var(--urine)" stroke="var(--tissue-line)" stroke-width="3" vector-effect="non-scaling-stroke"/>
-    <path data-r="bFib" d="M-70 -60 C -40 -80 40 -80 70 -60 M-80 -110 C -40 -135 40 -135 80 -110 M-60 -160 C -30 -175 30 -175 60 -160" fill="none" stroke="var(--tissue-line)" stroke-width="2" vector-effect="non-scaling-stroke" opacity="0"/>
+    <path data-r="bWall" d="${BLADDER}" fill="url(#gUri)" stroke="#C4685F" stroke-width="3" vector-effect="non-scaling-stroke" filter="url(#relB)"/>
+    <path data-r="bFib" d="M-70 -60 C -40 -80 40 -80 70 -60 M-80 -110 C -40 -135 40 -135 80 -110 M-60 -160 C -30 -175 30 -175 60 -160" fill="none" stroke="#A8524A" stroke-width="2.4" vector-effect="non-scaling-stroke" opacity="0"/>
   </g>
-  <text data-r="vol" x="${NX}" y="${NY - 56}" text-anchor="middle" class="big"></text>
+  <text data-r="vol" x="${NX}" y="${NY - 56}" text-anchor="middle" class="big" style="fill:#2A1E06"></text>
   <text data-r="lDet" x="${NX + 70}" y="150" class="small">${L('detrusor')}</text>
-  <path data-r="neck" d="M${NX - 10} ${NY - 2} L${NX + 10} ${NY - 2} L${NX + 6} ${NY + 14} L${NX - 6} ${NY + 14} Z" fill="var(--tissue-line)"/>
+  <path data-r="neck" d="M${NX - 10} ${NY - 2} L${NX + 10} ${NY - 2} L${NX + 6} ${NY + 14} L${NX - 6} ${NY + 14} Z" fill="#C4685F"/>
   <text data-r="lNeck" x="${NX + 18}" y="${NY + 12}" class="small"></text>
-  <path data-r="uOuter" d="M${NX} ${NY + 14} C ${NX} ${NY + 50} ${NX - 6} ${NY + 80} ${NX - 10} 372" stroke="var(--tissue)" stroke-width="16" fill="none" stroke-linecap="round"/>
-  <path data-r="uLumen" d="M${NX} ${NY + 14} C ${NX} ${NY + 50} ${NX - 6} ${NY + 80} ${NX - 10} 372" stroke="var(--surface)" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <path data-r="floor" d="M${NX - 86} 336 C ${NX - 44} 324 ${NX + 46} 324 ${NX + 88} 336" stroke="var(--tissue2)" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path data-r="uOuter" d="M${NX} ${NY + 14} C ${NX} ${NY + 50} ${NX - 6} ${NY + 80} ${NX - 10} 372" stroke="#D98F86" stroke-width="16" fill="none" stroke-linecap="round" filter="url(#rel)"/>
+  <path data-r="uLumen" d="M${NX} ${NY + 14} C ${NX} ${NY + 50} ${NX - 6} ${NY + 80} ${NX - 10} 372" stroke="#7F2F2B" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path data-r="floor" d="M${NX - 86} 336 C ${NX - 44} 324 ${NX + 46} 324 ${NX + 88} 336" stroke="#B8463A" stroke-width="10" fill="none" stroke-linecap="round" filter="url(#rel)"/>
   <text data-r="lFloor" x="${NX + 92}" y="352" class="small">${L('suelo')}</text>
   <path data-r="stream" class="flow" d="M${NX - 10} 374 C ${NX - 12} 390 ${NX - 18} 404 ${NX - 26} 418" stroke="var(--urine-line)" stroke-width="0" fill="none" stroke-linecap="round"/>
   <g data-r="drops" opacity="0">
@@ -100,10 +100,10 @@ export function drawSchematic(box, e, pt, tr) {
   set(R.vol, { y: NY - 190 * s * 0.5 + 6 });
   // neck, urethra, floor and stream
   const open = voiding && g.flujo > 0.3;
-  set(R.neck, { fill: open ? 'var(--urine)' : 'var(--tissue-line)' });
+  set(R.neck, { fill: open ? '#F2D266' : '#C4685F' });
   txt(R.lNeck, `${tr('schem.esf_int')}: ${open ? tr('schem.abierto') : tr('schem.cerrado')}`);
   const narrow = loc === 'uretra' ? 2.5 : 5;
-  set(R.uLumen, { stroke: open ? 'var(--urine)' : 'var(--surface)', 'stroke-width': open ? Math.max(narrow, Math.min(8, g.flujo / 3)) : narrow * 0.6 });
+  set(R.uLumen, { stroke: open ? '#F2D266' : '#7F2F2B', 'stroke-width': open ? Math.max(narrow, Math.min(8, g.flujo / 3)) : narrow * 0.6 });
   set(R.floor, { 'stroke-width': 6 + 6 * Math.min(3, g.emg) });
   set(R.stream, { 'stroke-width': Math.min(10, g.flujo / 2.5) });
   txt(R.qv, g.flujo > 0.3 ? `Q ${g.flujo.toFixed(1)} mL/s` : '');
